@@ -46,5 +46,15 @@
   "2026-11-04-jpa-04-mini-project.md",
   "2026-11-06-spring-security-01-session-login.md",
   "2026-11-07-moneybeetle-planning-design.md",
-  "2026-11-18-javascript-01-basics.md"
+  "2026-11-18-javascript-01-basics.md",
+  "2026-11-18-javascript-02-dom-event.md",
+  "2026-11-20-javascript-03-async.md",
+  "2026-11-23-react-01-intro-jsx-component.md",
+  "2026-11-25-react-02-props-state-event.md",
+  "2026-11-26-react-03-useeffect-fetch.md",
+  "2026-11-30-typescript-01-basics.md",
+  "2026-12-01-next-01-routing.md",
+  "2026-12-01-next-02-rsc.md",
+  "2026-12-01-next-03-data-fetching.md",
+  "2026-12-01-next-04-server-actions.md"
 ]

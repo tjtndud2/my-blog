@@ -153,8 +153,9 @@ class Component extends DCLogic {
       .then(r => { if (!r.ok) throw new Error(); return r.text(); })
       .then(text => {
         const meta = window.BlogMD.toPost(f, text);
-        let body = window.BlogMD.parseFrontMatter(text).body.replace(/<script[\s\S]*?<\/script>/gi, '');
-        const html = window.marked.parse(body);
+        const body = window.BlogMD.parseFrontMatter(text).body;
+        // 변환 후에 지워야 코드 블록 안의 <script> 예시(이미 &lt;script&gt;로 바뀜)는 남는다
+        const html = window.marked.parse(body).replace(/<script[\s\S]*?<\/script>/gi, '');
         document.title = meta.title + ' · Tech Blog';
         this.setState({ loading: false, meta, html });
       })
