@@ -21,7 +21,7 @@ summary: "Java 개발자의 눈으로 보는 JavaScript 기초: 동적 타입, �
 >
 > Module 3에서는 프론트엔드를 다룬다. 그 첫 단계로 Java와 비교하며 JavaScript 문법을 익힌다. 예제는 모두 "원티드 식당"의 메뉴와 주문 데이터다.
 
-**JavaScript 시리즈**: **01. JavaScript 기초**
+**JavaScript 시리즈**: **01. JavaScript 기초** → 02. DOM과 이벤트 → 03. 비동기
 
 ```
 javascript
