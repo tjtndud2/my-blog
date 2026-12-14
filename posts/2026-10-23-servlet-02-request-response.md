@@ -260,14 +260,14 @@ sequenceDiagram
     participant S as ResponseServlet
     participant R as HttpServletResponse
     participant B as 브라우저
-    S->>R: setContentType("text/html; charset=UTF-8")
+    S->>R: setContentType("text/html#59; charset=UTF-8")
     Note over R: 헤더 Content-Type 설정
     S->>R: getWriter()
     R-->>S: PrintWriter
     S->>R: out.print(html)
     Note over R: 버퍼에 쌓임
     S->>R: out.flush()
-    R->>B: HTTP/1.1 200 OK<br/>Content-Type: text/html;charset=UTF-8<br/><br/><html>...</html>
+    R->>B: HTTP/1.1 200 OK<br/>Content-Type: text/html#59;charset=UTF-8<br/><br/><html>...</html>
     Note over B: HTML로 해석해서 화면 렌더링
 ```
 

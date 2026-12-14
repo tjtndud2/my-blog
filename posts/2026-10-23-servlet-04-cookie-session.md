@@ -101,7 +101,7 @@ sequenceDiagram
     participant S as 서버
 
     B->>S: POST /cookie (cookieValue=hello)
-    S-->>B: 200 OK<br/>Set-Cookie: userValue=hello; Max-Age=3600
+    S-->>B: 200 OK<br/>Set-Cookie: userValue=hello#59; Max-Age=3600
     Note over B: 쿠키 저장 🍪<br/>userValue=hello (1시간)
 
     B->>S: GET /cookie<br/>Cookie: userValue=hello
