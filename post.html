@@ -12,6 +12,7 @@
 <script src="./blog-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.94.0/dist/umd/lucide.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--primary:#667eea;--primary-soft:rgba(102,126,234,0.07);--bg:#ffffff;--bg-light:#f8f8f8;--text:#1a1a1a;--text-light:#666666;--border:#e8e8e8;--shadow:0 2px 8px rgba(0,0,0,0.1);--shadow-lg:0 12px 24px rgba(0,0,0,0.08)}
@@ -119,6 +120,81 @@ const MD_STYLES = {
   hr: 'border:none;border-top:1px solid var(--border);margin:2rem 0;'
 };
 const INLINE_CODE = 'background:var(--primary-soft);color:var(--primary);padding:.1rem .4rem;border-radius:4px;font-size:.88em;font-family:' + MONO + ';';
+// 글 본문의 이모지를 Lucide(https://lucide.dev) 아이콘으로 바꿔 그린다. 원본 .md는 그대로 두고 화면에서만 바꾼다.
+// [아이콘 이름, 색, 채우기 여부]  — 화살표(→ ←)와 원문자(① ❶)는 글자이므로 바꾸지 않는다.
+const LC_GREEN = '#2f7f73', LC_RED = '#b5523b', LC_AMBER = '#b8862b';
+const LC_ICONS = {
+  '💡': ['Lightbulb', LC_AMBER], '⚠': ['TriangleAlert', '#c2410c'], '📌': ['Pin', LC_RED], '📝': ['NotebookPen', LC_AMBER],
+  '🔍': ['Search', 'var(--primary)'], '🔁': ['Repeat', 'var(--primary)'], '💬': ['MessageCircle', 'var(--primary)'], '🤔': ['CircleQuestionMark', 'var(--primary)'],
+  '✅': ['CircleCheck', LC_GREEN], '✓': ['Check', LC_GREEN], '⭕': ['Circle', LC_GREEN], '👍': ['ThumbsUp', LC_GREEN], '👌': ['ThumbsUp', LC_GREEN],
+  '❌': ['CircleX', LC_RED], '✗': ['X', LC_RED], '✕': ['X', LC_RED], '🚫': ['Ban', LC_RED], '❗': ['CircleAlert', LC_RED], '💥': ['Bomb', LC_RED],
+  '⭐': ['Star', '#d4a017', true], '➕': ['CirclePlus', 'var(--primary)'], '👉': ['ArrowRight', 'var(--primary)'], '⚡': ['Zap', LC_AMBER],
+  '📄': ['FileText'], '📑': ['Files'], '📁': ['Folder'], '🗺': ['Map'], '✍': ['PenLine'], '🐛': ['Bug'], '🪲': ['Bug'], '🚀': ['Rocket'], '🧺': ['ShoppingBasket'],
+  '🔌': ['Plug'], '🚧': ['Construction', LC_AMBER], '🌐': ['Globe'], '🍪': ['Cookie', LC_AMBER], '🐢': ['Turtle', LC_GREEN], '💳': ['CreditCard'], '💰': ['Coins', LC_AMBER],
+  '🚗': ['Car'], '🖐': ['Hand'], '👤': ['User'], '🍕': ['Pizza', LC_AMBER], '🍗': ['Drumstick', LC_AMBER], '❤': ['Heart', LC_RED, true], '🤍': ['Heart'],
+  '⬇': ['ArrowDown'], '⬆': ['ArrowUp'], '😊': ['Smile'], '🙃': ['Laugh'], '😐': ['Meh'], '😔': ['Frown'], '😱': ['Frown', LC_RED], '😵': ['Annoyed', LC_RED],
+  '🟨': ['Square', '#d4a017', true], '🟦': ['Square', '#3d6a9e', true], '🟧': ['Square', '#e07b39', true], '🟪': ['Square', '#7c5cbf', true]
+};
+const LC_RE = new RegExp('(' + Object.keys(LC_ICONS).join('|') + ')\\uFE0F?', 'gu');
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function lcIcon(ch) {
+  const [name, color, fill] = LC_ICONS[ch];
+  const svg = window.lucide.createElement(window.lucide.icons[name]);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'lc-icon');
+  svg.style.color = color || 'currentColor';
+  if (fill) svg.setAttribute('fill', 'currentColor');
+  return svg;
+}
+function applyLucideIcons(root, tries = 0) {
+  if (!root) return;
+  // Lucide 스크립트가 글보다 늦게 도착하면 잠시 기다렸다 적용한다 (최대 약 6초, 실패하면 이모지 그대로)
+  if (!window.lucide) { if (tries < 30) setTimeout(() => applyLucideIcons(root, tries + 1), 200); return; }
+  // 1) HTML 글자 (본문·표·인용문·mermaid 흐름도 라벨) : 이모지 자리에 아이콘을 넣는다
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+    LC_RE.lastIndex = 0;
+    if (!LC_RE.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+    const p = n.parentElement;
+    if (p.closest('pre, code, script, style, .mermaid:not([data-processed])')) return NodeFilter.FILTER_REJECT;   // 그리기 전 mermaid 소스는 건드리지 않는다
+    if (p.closest('svg') && !p.closest('foreignObject')) return NodeFilter.FILTER_REJECT;   // SVG <text>는 2)에서
+    return NodeFilter.FILTER_ACCEPT;
+  } });
+  const htmlNodes = []; while (walker.nextNode()) htmlNodes.push(walker.currentNode);
+  htmlNodes.forEach(n => {
+    const frag = document.createDocumentFragment(); let last = 0;
+    n.nodeValue.replace(LC_RE, (m, ch, i) => {
+      frag.append(n.nodeValue.slice(last, i));
+      const ic = lcIcon(ch);
+      ic.setAttribute('width', '1.1em'); ic.setAttribute('height', '1.1em');
+      ic.style.cssText += ';display:inline-block;vertical-align:-0.18em;';
+      frag.append(ic); last = i + m.length; return m;
+    });
+    frag.append(n.nodeValue.slice(last));
+    n.replaceWith(frag);
+  });
+  // 2) SVG <text> (mermaid 시퀀스 다이어그램, 직접 그린 그림) : 이모지를 1em 공백으로 바꾸고 그 자리에 아이콘을 겹쳐 그린다
+  root.querySelectorAll('svg text').forEach(t => {
+    LC_RE.lastIndex = 0;
+    if (!LC_RE.test(t.textContent) || t.closest('foreignObject')) return;
+    const found = [];
+    const tw = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+    while (tw.nextNode()) { const tn = tw.currentNode; tn.nodeValue = tn.nodeValue.replace(LC_RE, (m, ch) => { found.push(ch); return ' '; }); }
+    const text = t.textContent; let k = 0;
+    for (let i = 0; i < text.length && k < found.length; i++) {
+      if (text[i] !== ' ') continue;
+      let box; try { box = t.getExtentOfChar(i); } catch (e) { k++; continue; }
+      const size = Math.min(box.width, box.height) * 0.95;
+      const ic = lcIcon(found[k++]);
+      ic.setAttribute('x', box.x + (box.width - size) / 2);
+      ic.setAttribute('y', box.y + (box.height - size) / 2);
+      ic.setAttribute('width', size); ic.setAttribute('height', size);
+      const fillColor = getComputedStyle(t).fill;
+      if (!LC_ICONS[found[k - 1]][1] && fillColor && fillColor !== 'none') ic.style.color = fillColor;
+      if (t.getAttribute('transform')) { const g = document.createElementNS(SVG_NS, 'g'); g.setAttribute('transform', t.getAttribute('transform')); g.appendChild(ic); t.after(g); }
+      else t.after(ic);
+    }
+  });
+}
 const fmtDate = (iso) => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return y + '년 ' + m + '월 ' + d + '일'; };
 const SECTIONS = ['Module', 'Study Notes', 'Assignments', 'Projects'];
 
@@ -182,8 +258,12 @@ class Component extends DCLogic {
       c.parentElement.replaceWith(d); mm.push(d);
     });
     if (mm.length && window.mermaid) {
-      try { window.mermaid.initialize({ startOnLoad: false, theme: this.state.theme === 'dark' ? 'dark' : 'neutral' }); window.mermaid.run({ nodes: mm }); } catch (e) {}
+      try {
+        window.mermaid.initialize({ startOnLoad: false, theme: this.state.theme === 'dark' ? 'dark' : 'neutral' });
+        Promise.resolve(window.mermaid.run({ nodes: mm })).then(() => mm.forEach(m => applyLucideIcons(m))).catch(() => {});
+      } catch (e) {}
     }
+    applyLucideIcons(el);
     const toc = [];
     el.querySelectorAll('h2, h3').forEach((hd, i) => {
       hd.id = 'h-' + i;
