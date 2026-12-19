@@ -60,6 +60,8 @@ next-app-skeleton                          (next 16 · react 19 · typescript 7)
 
 > 💡 Java 진영으로 비유하면 React는 **Servlet API**, Next.js는 **Spring Boot**에 가깝다. 필요한 부품을 직접 고르던 것을, 정해진 규칙(Convention)을 따르면 프레임워크가 알아서 연결해 준다.
 
+> 💡 **라이브러리 vs 프레임워크의 차이는 "누가 누구를 부르느냐"다.** 라이브러리(React)는 내 코드가 필요할 때 **불러 쓰는** 도구다. 프레임워크(Next.js)는 반대로 **프레임워크가 내 코드를 부른다.** 내가 `app/about/page.tsx`를 만들어 두기만 하면, `/about` 요청이 왔을 때 Next.js가 알아서 그 컴포넌트를 실행한다. Spring에서 `@Controller`를 만들어 두면 `DispatcherServlet`이 호출해 주던 것과 같은 **제어의 역전(IoC)** 이다.
+
 ### CSR vs SSR
 
 ```mermaid
@@ -107,6 +109,55 @@ export default function Home() {
 | 화면 코드 | HTML 템플릿 + 따로 쓰는 JS | JSX 컴포넌트 | JSX 컴포넌트 (서버·브라우저 공용) |
 
 Next.js는 **Thymeleaf의 장점(서버 HTML, SEO)** 과 **React SPA의 장점(새로고침 없는 이동, 컴포넌트)** 을 합친 셈이다.
+
+### 첫 화면이 뜨기까지 — 타임라인으로 보기
+
+CSR과 SSR의 차이는 "**무엇이 빠른가**"를 헷갈리기 쉽다. 시간 순서로 놓고 보면 분명해진다.
+
+<div style="margin:1.5em 0;overflow-x:auto"><svg viewBox="0 0 720 260" width="100%" role="img" aria-label="CSR에서는 빈 HTML을 빠르게 받지만 JS 번들 다운로드, 실행, API 요청이 끝나야 내용이 보여서 첫 화면이 늦다. SSR에서는 서버가 데이터를 받아 HTML을 완성하는 시간이 들지만 HTML이 도착하자마자 내용이 보이고, 이후 하이드레이션이 끝나면 버튼 등이 동작한다" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"><rect width="720" height="260" rx="12" fill="#fbf8f1"/><text x="24" y="34" font-size="14" font-weight="700" fill="#b5523b">CSR (React · Vite)</text><text x="24" y="134" font-size="14" font-weight="700" fill="#2f7f73">SSR (Next.js)</text><g stroke-width="1.2" font-size="11.5" text-anchor="middle" fill="#2b2724"><rect x="24" y="48" width="80" height="34" rx="6" fill="#fff" stroke="#8a8178"/><text x="64" y="69">빈 HTML</text><rect x="104" y="48" width="170" height="34" rx="6" fill="#f8e1dc" stroke="#b5523b"/><text x="189" y="69">JS 번들 다운로드</text><rect x="274" y="48" width="110" height="34" rx="6" fill="#f8e1dc" stroke="#b5523b"/><text x="329" y="69">JS 실행</text><rect x="384" y="48" width="140" height="34" rx="6" fill="#f8e1dc" stroke="#b5523b"/><text x="454" y="69">API 요청 (JSON)</text><rect x="524" y="48" width="172" height="34" rx="6" fill="#e3f1ee" stroke="#2f7f73"/><text x="610" y="69">✓ 내용 보임 + 동작</text><rect x="24" y="148" width="170" height="34" rx="6" fill="#e2eaf5" stroke="#3d6a9e"/><text x="109" y="169">서버: 데이터 받아 HTML 완성</text><rect x="194" y="148" width="190" height="34" rx="6" fill="#e3f1ee" stroke="#2f7f73"/><text x="289" y="169">✓ 내용 보임 (HTML 도착)</text><rect x="384" y="148" width="150" height="34" rx="6" fill="#fff" stroke="#8a8178"/><text x="459" y="169">JS 받아 하이드레이션</text><rect x="534" y="148" width="162" height="34" rx="6" fill="#e3f1ee" stroke="#2f7f73"/><text x="615" y="169">✓ 버튼 등 동작</text></g><g font-size="11" fill="#5a534c"><text x="24" y="102">그 전까지는 <tspan font-weight="700" fill="#b5523b">빈 화면</tspan> · 검색엔진 크롤러도 빈 HTML을 볼 수 있다</text><text x="24" y="202">HTML 안에 내용이 <tspan font-weight="700" fill="#2f7f73">이미 들어 있다</tspan> · 크롤러도 바로 읽는다</text></g><line x1="24" y1="226" x2="696" y2="226" stroke="#d8d0c4"/><text x="24" y="246" font-size="11" fill="#8a8178">시간 →</text><text x="696" y="246" text-anchor="end" font-size="11" fill="#8a8178">페이지 이동 이후는 둘 다 새로고침 없이 빠르다 (SPA처럼 동작)</text></svg></div>
+
+수업 필기에서 헷갈리기 쉬운 부분을 바로잡으면 이렇다.
+
+| 흔한 오해 | 실제 |
+|---|---|
+| "CSR은 로딩 속도가 빠르다" | **빈 HTML이 빨리 올 뿐**, 내용은 JS 다운로드 · 실행 · API 요청이 끝나야 보인다. **첫 화면은 오히려 느리다.** 대신 한 번 뜨고 나면 페이지 이동이 빠르다. |
+| "SSR은 빌드가 오래 걸린다" | SSR은 **요청이 올 때마다** 서버에서 HTML을 만든다(빌드가 아니라 요청 시점). 빌드할 때 HTML을 미리 다 만드는 것은 **SSG**이고, 페이지가 많으면 이쪽이 빌드가 오래 걸린다. (03편 렌더링 전략) |
+| "SSR은 한번 로딩되면 빠르다" | SSR의 강점은 반대로 **첫 화면**이다. 내용이 담긴 HTML이 바로 오기 때문이다. 이후 이동은 Next.js가 CSR처럼 처리해서 빠르다. |
+| "브라우저의 검색엔진이 HTML을 본다" | HTML을 읽는 것은 브라우저가 아니라 구글 · 네이버의 **크롤러(검색 로봇)** 다. |
+
+### SSR의 가장 큰 장점 — SEO(검색엔진 최적화)
+
+검색엔진은 크롤러로 사이트의 HTML을 수집해서, 사용자가 검색했을 때 관련 있는 페이지를 상단에 보여준다. **HTML 안에 내용이 이미 채워져 있어야** 크롤러가 "이 페이지는 무엇에 관한 것인지" 알 수 있다.
+
+```html
+<!-- CSR 앱을 크롤러가 받았을 때 -->
+<div id="root"></div>
+<script src="/assets/index-a1b2.js"></script>          ← 내용이 없다
+
+<!-- SSR 앱을 크롤러가 받았을 때 -->
+<h1>App Router 이해하기</h1><p>폴더가 곧 URL이 되는...</p>   ← 내용이 그대로 있다
+```
+
+> 💡 구글 크롤러는 JS를 실행해서 CSR 페이지도 읽을 수 있지만, 실행은 나중으로 미뤄지고 모든 경우를 보장하지 않는다. **카카오톡 · 슬랙 링크 미리보기**처럼 JS를 아예 실행하지 않고 HTML만 읽는 곳도 많다. 그래서 외부에 공개하는 페이지라면 SSR이 안전하다. Next.js는 `export const metadata`로 `<title>`, 미리보기용 `og:` 태그도 서버 HTML에 넣어 준다.
+
+### 어떤 상황에서 React와 Next.js를 고를까
+
+```mermaid
+flowchart TB
+    Q{"외부 사용자가 검색해서<br/>들어와야 하는 서비스인가?"}
+    Q -->|"아니오<br/>로그인한 내부 직원만 사용"| R["React SPA (Vite)<br/>사내 관리자 · 대시보드 · 백오피스"]
+    Q -->|"예<br/>다양한 사람이 찾아와야 함"| N["Next.js<br/>쇼핑몰 · 블로그 · 서비스 소개 · 커뮤니티"]
+```
+
+| | React (CSR) | Next.js (SSR) |
+|---|---|---|
+| 잘 맞는 곳 | **사내 서비스**, 관리자 페이지 — 외부인이 검색해서 들어올 필요가 없다 | **불특정 다수가 찾아오는** 서비스 — 검색 노출이 곧 사용자 유입 |
+| SEO | 불리 | 유리 |
+| 첫 화면 | 느림 (JS 실행 대기) | 빠름 |
+| 서버 | 정적 파일만 올리면 끝 (S3, GitHub Pages 등) | **Node.js 서버**가 필요 (Vercel 등) |
+| 배울 것 | 적음 | 서버/클라이언트 컴포넌트, 캐시 등 (02 · 03편) |
+
+> 💡 **최신화 메모**: React 공식 문서는 새 프로젝트를 시작할 때 Next.js 같은 **프레임워크 사용을 권장**한다(2025년 Create React App 공식 지원 종료). 다만 로그인 뒤에만 쓰는 사내 도구처럼 SEO가 필요 없다면 **Vite + React SPA**도 여전히 좋은 선택이다. 이 블로그(정적 HTML + JS)도 같은 이유로 서버 없이 GitHub Pages에 올라가 있다.
 
 ---
 
@@ -669,7 +720,38 @@ sequenceDiagram
 
 > 💡 **URL 자체가 상태(state)가 된다.** React에서는 검색어를 `useState`로 관리했지만, 여기서는 검색어가 **URL에 들어 있으므로** 상태 관리 코드가 필요 없다. 새로고침해도, 링크를 공유해도, 뒤로 가기를 해도 같은 결과가 나온다. 검색·필터·페이지 번호처럼 "공유할 만한 화면 상태"는 URL에 두는 것이 좋다.
 
-> 💡 **`defaultValue` vs `value`**: `value`를 쓰면 React가 입력값을 통제하는 "제어 컴포넌트"가 되어 `onChange`와 `useState`가 필요하다. `defaultValue`는 **처음 값만** 넣어 주고 이후는 브라우저에 맡긴다. 서버 컴포넌트에서는 `useState`를 쓸 수 없으니 `defaultValue`가 맞다.
+### `value` vs `defaultValue` — 검색창에 왜 `defaultValue`를 썼나 ⭐
+
+React 수업에서는 입력창을 이렇게 만들었다.
+
+```jsx
+// React 수업 방식 : 제어 컴포넌트 (controlled)
+const [keyword, setKeyword] = useState('');
+<input value={keyword} onChange={(e) => setKeyword(e.target.value)} />
+```
+
+입력할 때마다 `onChange` → `setKeyword` → 다시 렌더링 → `value`에 반영. **입력값의 주인이 React 상태**다. 그런데 검색 페이지는 **서버 컴포넌트**라서 `useState`도 `onChange`도 쓸 수 없다. 여기서 `value`만 쓰면 두 가지 문제가 생긴다.
+
+```tsx
+<input name="keyword" value={keyword} />
+```
+
+1. **입력이 안 된다.** `value`를 주면 React가 그 값으로 입력창을 고정한다. 값을 바꿔 줄 `onChange`가 없으니 키보드를 눌러도 글자가 그대로다. (콘솔 경고: *You provided a `value` prop to a form field without an `onChange` handler.*)
+2. **값이 없을 때 꼬인다.** `?keyword=`가 없어서 `keyword`가 `undefined`면 `value={undefined}`는 "값을 주지 않은 것"과 같아 제어되지 않는 입력창이 된다. 나중에 값이 생기면 React가 "제어되지 않던 입력창이 제어 상태로 바뀌었다"고 경고한다. 그래서 수업 코드는 `const { keyword = '' } = await searchParams`로 **기본값 `''`** 를 먼저 잡았다.
+
+**`defaultValue`는 "처음 보여줄 값만 넣어 주고, 그다음은 브라우저에 맡긴다"** 는 뜻이다(비제어 컴포넌트, uncontrolled).
+
+<div style="margin:1.5em 0;overflow-x:auto"><svg viewBox="0 0 720 250" width="100%" role="img" aria-label="제어 컴포넌트는 입력할 때마다 onChange로 useState를 바꾸고 다시 렌더링해서 value에 넣으므로 입력값의 주인이 React 상태이고 클라이언트 컴포넌트에서만 가능하다. 비제어 컴포넌트는 defaultValue로 처음 값만 넣고 이후 입력은 브라우저의 input이 보관하며, 제출할 때 name 속성으로 값을 읽어 URL의 쿼리 스트링이 되므로 서버 컴포넌트에서도 쓸 수 있다" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"><defs><marker id="nx1-dv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a3530"/></marker></defs><rect width="720" height="250" rx="12" fill="#fbf8f1"/><text x="180" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#3d6a9e">value + onChange (제어)</text><text x="540" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7f73">defaultValue (비제어)</text><line x1="360" y1="14" x2="360" y2="236" stroke="#d8d0c4" stroke-dasharray="4 4"/><g stroke-width="1.3" font-size="11.5" text-anchor="middle" fill="#2b2724"><rect x="40" y="50" width="120" height="32" rx="6" fill="#fff" stroke="#8a8178"/><text x="100" y="70">키보드 입력</text><rect x="200" y="50" width="120" height="32" rx="6" fill="#e2eaf5" stroke="#3d6a9e"/><text x="260" y="70" font-family="'D2Coding','JetBrains Mono',Consolas,monospace">onChange</text><rect x="200" y="118" width="120" height="32" rx="6" fill="#e2eaf5" stroke="#3d6a9e"/><text x="260" y="138" font-family="'D2Coding','JetBrains Mono',Consolas,monospace">setKeyword</text><rect x="40" y="118" width="120" height="32" rx="6" fill="#e2eaf5" stroke="#3d6a9e"/><text x="100" y="138">다시 렌더링 → value</text><rect x="395" y="50" width="130" height="32" rx="6" fill="#e3f1ee" stroke="#2f7f73"/><text x="460" y="70">defaultValue (처음 1번)</text><rect x="565" y="50" width="130" height="32" rx="6" fill="#fff" stroke="#8a8178"/><text x="630" y="70">브라우저 input이 보관</text><rect x="565" y="118" width="130" height="32" rx="6" fill="#fff" stroke="#8a8178"/><text x="630" y="138">제출 : name=keyword</text><rect x="395" y="118" width="130" height="32" rx="6" fill="#e3f1ee" stroke="#2f7f73"/><text x="460" y="138" font-family="'D2Coding','JetBrains Mono',Consolas,monospace">?keyword=App</text></g><g stroke="#3a3530" stroke-width="1.3" fill="none"><path d="M160,66 L198,66" marker-end="url(#nx1-dv)"/><path d="M260,82 L260,116" marker-end="url(#nx1-dv)"/><path d="M200,134 L162,134" marker-end="url(#nx1-dv)"/><path d="M100,118 L100,84" marker-end="url(#nx1-dv)"/><path d="M525,66 L563,66" marker-end="url(#nx1-dv)"/><path d="M630,82 L630,116" marker-end="url(#nx1-dv)"/><path d="M565,134 L527,134" marker-end="url(#nx1-dv)"/></g><g font-size="11.5" text-anchor="middle"><text x="180" y="180" fill="#3d6a9e">입력값의 주인 = React 상태 (useState)</text><text x="180" y="200" fill="#5a534c">클라이언트 컴포넌트에서만 가능</text><text x="540" y="180" fill="#2f7f73">입력값의 주인 = 브라우저 → 제출 후엔 URL</text><text x="540" y="200" fill="#5a534c">서버 컴포넌트에서도 사용 가능</text></g><text x="360" y="232" text-anchor="middle" font-size="11" fill="#8a8178">검색 후 다시 그려질 때 defaultValue={keyword} 덕분에 입력창에 방금 검색어가 남아 있다</text></svg></div>
+
+| | `value` (+ `onChange`) | `defaultValue` |
+|---|---|---|
+| 입력값의 주인 | React 상태 (`useState`) | 브라우저의 `<input>` |
+| 입력할 때마다 | 다시 렌더링 | 렌더링 없음 |
+| 값 꺼내기 | 상태 변수에서 바로 | 제출 시 `name`으로 (FormData · 쿼리 스트링) |
+| 서버 컴포넌트 | ❌ 불가 | ✅ 가능 |
+| 잘 맞는 곳 | 입력 중 실시간 검증, 글자 수 표시 | 검색창, 제출할 때만 값이 필요한 폼 |
+
+> ⚠️ 수업 필기의 "`next/form`의 `Form`이 자체 상태관리를 한다"는 정확히는 **"상태관리를 하지 않아도 된다"** 이다. 입력 중의 값은 브라우저 `<input>`이 들고 있고, 제출하면 `Form`이 `name`을 key로 쿼리 스트링(`?keyword=입력값`)을 만들어 이동한다. 그 뒤로는 앞에서 본 것처럼 **URL이 상태**가 된다.
 
 > ⚠️ `searchParams`의 값은 `string`뿐 아니라 같은 key가 여러 번 오면(`?tag=a&tag=b`) **`string[]`** 이 될 수도 있다. 정확한 타입은 `{ [key: string]: string | string[] | undefined }`다. 수업 예제처럼 쓸 key만 좁혀서 선언해도 되지만, 배열 가능성은 기억해 두자.
 

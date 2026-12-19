@@ -85,6 +85,41 @@ flowchart LR
     end
 ```
 
+### 프론트와 백엔드의 역할 분리 — 백엔드는 데이터(JSON)만 준다
+
+위 그림의 오른쪽(React)으로 오면서 가장 크게 바뀌는 것은 **누가 화면을 책임지느냐**다.
+
+- **Module 2까지의 백엔드**: Controller가 Model에 데이터를 담고 `return "post/list";`처럼 **어떤 페이지를 보여줄지까지** 정했다. HTML 완성도 서버(Thymeleaf)가 했다.
+- **이제부터의 백엔드**: **페이지를 리턴하는 책임에서 벗어나**, `@RestController`로 **데이터만 JSON으로** 돌려준다.
+- **이제부터의 프론트**: 어떤 페이지를 보여줄지, 그 데이터를 어떻게 그릴지를 **프론트(React)가 결정**한다.
+
+<div style="margin:1.5em 0;overflow-x:auto"><svg viewBox="0 0 720 270" width="100%" role="img" aria-label="이전에는 Spring이 데이터 조회부터 어떤 페이지를 보여줄지와 HTML 완성까지 모두 맡았다. 역할을 분리한 뒤에는 Spring 백엔드가 데이터만 JSON으로 돌려주고, React 프론트가 페이지 결정과 화면 그리기를 맡는다. 둘 사이의 약속은 JSON의 key 이름이다" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"><defs><marker id="re1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a3530"/></marker></defs><rect width="720" height="270" rx="12" fill="#fbf8f1"/><text x="180" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#b5523b">Before · Spring이 전부 (Thymeleaf)</text><text x="540" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7f73">After · 역할 분리 (React + REST API)</text><line x1="360" y1="14" x2="360" y2="256" stroke="#d8d0c4" stroke-dasharray="4 4"/><rect x="40" y="48" width="280" height="150" rx="10" fill="#f8e1dc" stroke="#b5523b" stroke-width="1.4"/><text x="180" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2724">Spring 서버</text><g font-size="12" fill="#2b2724"><text x="62" y="100">① DB에서 데이터 조회</text><text x="62" y="126">② 어떤 페이지를 보여줄지 결정</text><text x="62" y="152">③ 템플릿으로 HTML 완성</text><text x="62" y="178" fill="#5a534c" font-family="'D2Coding','JetBrains Mono',Consolas,monospace">return "post/list";</text></g><text x="180" y="226" text-anchor="middle" font-size="12" fill="#b5523b">브라우저는 받은 HTML을 보여주기만</text><rect x="385" y="48" width="140" height="150" rx="10" fill="#e2eaf5" stroke="#3d6a9e" stroke-width="1.4"/><text x="455" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2724">Spring 백엔드</text><g font-size="11.5" fill="#2b2724" text-anchor="middle"><text x="455" y="100">DB 조회 · 비즈니스 로직</text><text x="455" y="124">데이터만 응답</text><text x="455" y="150" fill="#5a534c" font-family="'D2Coding','JetBrains Mono',Consolas,monospace">@RestController</text></g><rect x="565" y="48" width="140" height="150" rx="10" fill="#e3f1ee" stroke="#2f7f73" stroke-width="1.4"/><text x="635" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2724">React 프론트</text><g font-size="11.5" fill="#2b2724" text-anchor="middle"><text x="635" y="100">어떤 페이지? (라우팅)</text><text x="635" y="122">컴포넌트 · 상태관리</text><text x="635" y="144">렌더링 방식 · 최적화</text></g><g stroke="#3a3530" stroke-width="1.4"><line x1="525" y1="110" x2="563" y2="110" marker-end="url(#re1-a)"/><line x1="563" y1="150" x2="527" y2="150" marker-end="url(#re1-a)"/></g><text x="545" y="104" text-anchor="middle" font-size="10" fill="#5a534c">JSON</text><text x="545" y="166" text-anchor="middle" font-size="10" fill="#5a534c">요청</text><rect x="400" y="212" width="290" height="34" rx="8" fill="#fff" stroke="#8a8178"/><text x="545" y="234" text-anchor="middle" font-size="12" fill="#2b2724" font-family="'D2Coding','JetBrains Mono',Consolas,monospace">{ "title": "...", "writer": "..." }</text><text x="545" y="262" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2f7f73">둘 사이의 약속 = JSON의 key 이름</text></svg></div>
+
+역할이 나뉘면 각자 집중하는 것이 달라진다.
+
+| | 백엔드 (Spring) | 프론트 (React) |
+|---|---|---|
+| 책임 | 데이터 · 비즈니스 규칙 · 보안 · DB | 화면 · 사용자 경험 |
+| 주로 고민하는 것 | API 설계, 트랜잭션, 성능 | **컴포넌트** 설계, **상태관리**, **렌더링 방식**(CSR/SSR)과 **렌더링 최적화** |
+| 응답 / 결과 | **JSON** | 브라우저에 그려진 화면 |
+
+### 가장 중요한 것: JSON의 key-value
+
+백엔드와 프론트가 주고받는 것은 결국 **key-value 형태의 JSON**이다. 그래서 **key 이름이 곧 두 팀 사이의 약속**이다.
+
+```json
+// 백엔드가 보낸 응답
+{ "postId": 1, "title": "React 시작하기", "writer": "홍길동" }
+```
+
+```jsx
+// 프론트는 같은 key 로 꺼내 쓴다
+<h2>{post.title}</h2>
+<span>{post.author}</span>   {/* ⚠️ key 가 'writer' 인데 'author' 로 읽으면 에러 없이 undefined → 빈 화면 */}
+```
+
+key가 한 글자만 달라도 **에러 없이 값이 비어 버린다**(반대 방향, 프론트가 보낸 JSON을 Spring `@RequestBody`로 받을 때도 마찬가지로 `null`이 된다). 그래서 실무에서는 API 명세서(Swagger 등)로 key 이름과 타입을 미리 맞춘다. 이 이야기는 Module 4 [REST API 01편](./post.html?f=2026-12-15-rest-api-01-design-response.md)에서 이어진다.
+
 vanilla JS로 "장바구니 개수 표시"를 만든다고 해보자.
 
 ```javascript
