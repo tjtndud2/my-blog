@@ -62,5 +62,9 @@
   "2026-12-10-keepsy-03-my-role.md",
   "2026-12-08-keepsy-04-observability.md",
   "2026-12-10-keepsy-05-retrospective.md",
-  "2026-11-24-keepsy-06-planning-process.md"
+  "2026-11-24-keepsy-06-planning-process.md",
+  "2026-12-15-rest-api-01-design-response.md",
+  "2026-12-18-spring-async-01-event.md",
+  "2026-12-18-spring-async-02-async.md",
+  "2026-12-18-spring-async-03-payment-retry.md"
 ]
