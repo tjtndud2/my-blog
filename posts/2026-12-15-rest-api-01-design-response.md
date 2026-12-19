@@ -5,7 +5,7 @@ time: "09:01"
 section: Study Notes
 module: Module 4
 categories: [REST API, Spring]
-tags: [REST API, ResponseEntity, HTTP 상태 코드, 201 Created, Location, 204 No Content, 404, 409 Conflict, 공통 응답, ProblemDetail, RFC 9457, 멱등성, Swagger, springdoc, OpenAPI, Spring Boot 4]
+tags: [REST API, ResponseEntity, HTTP 상태 코드, 201 Created, Location, 204 No Content, 404, 409 Conflict, 공통 응답, ProblemDetail, RFC 9457, 멱등성, Swagger, springdoc, OpenAPI, Postman, HTTP Client, .http, Spring Boot 4]
 summary: "URI는 자원, 메서드는 행위로 API를 설계하고, ResponseEntity로 상태 코드·헤더·바디를 직접 제어하는 방법. 같은 실패라도 404와 409를 구분해야 하는 이유, 공통 응답 템플릿과 최신 표준 ProblemDetail(RFC 9457), springdoc으로 Swagger 명세서를 만드는 과정까지"
 ---
 
@@ -15,7 +15,7 @@ summary: "URI는 자원, 메서드는 행위로 API를 설계하고, ResponseEnt
 > 3. **상태 코드는 프론트에게 보내는 신호다**: 200 · 201 · 204 · 404 · 409
 > 4. **공통 응답 템플릿** `ResponseMessage` 와 최신 표준 **`ProblemDetail`(RFC 9457)**
 > 5. **`@RequestBody`** 와 Jackson: key 이름이 곧 약속이다
-> 6. **Swagger(springdoc-openapi)** 로 API 명세서 만들기
+> 6. **Swagger(springdoc-openapi)** 로 API 명세서 만들기, **`.http` 파일 · Postman · Swagger UI** 비교
 > 7. 추가로 알아두면 좋은 것: **멱등성**, 응답 DTO 분리, HATEOAS
 >
 > Module 3까지는 서버가 HTML을 만들어 보냈다(Thymeleaf). Module 4부터는 서버가 **데이터(JSON)만** 보내고 화면은 React·Next.js 같은 프론트가 그린다. 이때 서버와 프론트 사이의 "약속"이 REST API다. 이번 실습은 **20시 정각 티켓 오픈** 상황의 좌석 예매 API로 그 약속을 설계한다.
@@ -376,6 +376,53 @@ springdoc:
 
 > ⚠️ **운영 서버에서는 Swagger를 끄거나 막자.** 명세서는 공격자에게도 훌륭한 지도다. `springdoc.api-docs.enabled=false`, `springdoc.swagger-ui.enabled=false`를 운영 프로필에 넣거나, Spring Security로 관리자만 접근하게 한다.
 
+### API 테스트 도구 비교 — `.http` 파일 · Postman · Swagger UI
+
+Module 4에서 API를 호출해 본 도구는 세 가지다. 셋 다 "HTTP 요청을 보내고 응답을 본다"는 점은 같지만, **요청이 어디에 저장되고, 누가 쓰는지**가 다르다.
+
+- **`.http` 파일**: 이벤트·비동기 실습의 `http/section01-coupling.http`처럼 **프로젝트 안의 텍스트 파일**에 요청을 적고, IntelliJ에서 ▶ 버튼으로 실행한다.
+- **Postman**: 따로 설치하는 **API 클라이언트 앱**이다. 화면에서 메서드 · URL · 헤더 · 바디를 채워 보내고, 요청을 **컬렉션**으로 모아 둔다.
+- **Swagger UI**: 이번 실습의 `/swagger-ui/index.html`이다. **코드에서 자동으로 만들어진 명세서** 화면에서 바로 **Try it out**으로 호출한다.
+
+<div style="margin:1.5em 0;overflow-x:auto"><svg viewBox="0 0 720 280" width="100%" role="img" aria-label=".http 파일은 프로젝트 저장소 안에 코드와 함께 저장되어 개발자가 IDE에서 실행하고 git으로 공유한다. Postman 컬렉션은 Postman 앱과 워크스페이스에 저장되어 개발자와 QA가 GUI로 시나리오를 만들고 테스트한다. Swagger UI는 서버가 컨트롤러 코드에서 자동으로 만들어 브라우저 URL로 기획자, QA, 프론트가 명세를 보고 바로 호출해 본다" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"><defs><marker id="ra1-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a3530"/></marker></defs><rect width="720" height="280" rx="12" fill="#fbf8f1"/><g stroke-width="1.4"><rect x="20" y="20" width="220" height="200" rx="12" fill="#e2eaf5" stroke="#3d6a9e"/><rect x="250" y="20" width="220" height="200" rx="12" fill="#fdf3d8" stroke="#b8862b"/><rect x="480" y="20" width="220" height="200" rx="12" fill="#e3f1ee" stroke="#2f7f73"/></g><g text-anchor="middle"><text x="130" y="48" font-size="15" font-weight="800" fill="#3d6a9e">.http 파일</text><text x="360" y="48" font-size="15" font-weight="800" fill="#b8862b">Postman</text><text x="590" y="48" font-size="15" font-weight="800" fill="#2f7f73">Swagger UI</text><g font-size="11" fill="#5a534c"><text x="130" y="66">IntelliJ HTTP Client</text><text x="360" y="66">API 클라이언트 앱</text><text x="590" y="66">springdoc이 자동 생성</text></g></g><g stroke-width="1.2" fill="#fff"><rect x="40" y="80" width="180" height="58" rx="7" stroke="#3d6a9e"/><rect x="270" y="80" width="180" height="58" rx="7" stroke="#b8862b"/><rect x="500" y="80" width="180" height="58" rx="7" stroke="#2f7f73"/></g><g font-size="11" fill="#2b2724" font-family="'D2Coding','JetBrains Mono',Consolas,monospace"><text x="50" y="98">### 결제하기</text><text x="50" y="114">POST /payments?amount=…</text><text x="50" y="130" fill="#8a8178">&gt; {% client.global… %}</text><text x="280" y="98">[POST] {{baseUrl}}/payments</text><text x="280" y="114">Body · Headers · Tests</text><text x="280" y="130" fill="#8a8178">컬렉션 &gt; 결제 &gt; 결제하기</text><text x="510" y="98">POST /entity/reservations</text><text x="510" y="114">[Try it out] [Execute]</text><text x="510" y="130" fill="#8a8178">201 · 409 · 500 응답 설명</text></g><g font-size="11.5" text-anchor="middle" fill="#2b2724"><text x="130" y="164"><tspan font-weight="700">저장</tspan> : 프로젝트 폴더 (git)</text><text x="130" y="184"><tspan font-weight="700">주 사용자</tspan> : 백엔드 개발자</text><text x="130" y="204"><tspan font-weight="700">강점</tspan> : 코드와 함께 버전 관리</text><text x="360" y="164"><tspan font-weight="700">저장</tspan> : Postman 워크스페이스</text><text x="360" y="184"><tspan font-weight="700">주 사용자</tspan> : 개발자 · QA</text><text x="360" y="204"><tspan font-weight="700">강점</tspan> : 시나리오 · 테스트 · 환경</text><text x="590" y="164"><tspan font-weight="700">저장</tspan> : 저장 안 함 (코드에서 생성)</text><text x="590" y="184"><tspan font-weight="700">주 사용자</tspan> : 기획 · QA · 프론트</text><text x="590" y="204"><tspan font-weight="700">강점</tspan> : 명세 = 코드, 늘 최신</text></g><g stroke="#3a3530" stroke-width="1.2" fill="none"><path d="M130,220 L130,240 L590,240 L590,220"/><path d="M360,220 L360,240"/></g><rect x="275" y="248" width="170" height="24" rx="12" fill="#3a3530"/><text x="360" y="265" text-anchor="middle" font-size="11.5" fill="#fff">우리 API 서버 (localhost:8080)</text></svg></div>
+
+| | `.http` 파일 | Postman | Swagger UI |
+|---|---|---|---|
+| 정체 | IDE 안의 HTTP 클라이언트 + **텍스트 파일** | 별도 설치하는 **GUI 앱** | 서버가 띄워 주는 **명세서 웹 페이지** |
+| 요청이 저장되는 곳 | **프로젝트 폴더** (git으로 코드와 함께 관리) | Postman 워크스페이스 (클라우드), JSON으로 내보내기 가능 | 저장하지 않음 (매번 코드에서 생성) |
+| 요청을 만드는 방법 | 직접 타이핑 (`POST URL` + 헤더 + 바디) | 화면에서 칸 채우기 | 명세서의 예시값을 고쳐서 Execute |
+| 요청 이어 붙이기 | 응답 핸들러 `> {% client.global.set(...) %}` → `{{paymentId}}` | Tests 스크립트로 환경 변수에 저장, 컬렉션 순서대로 실행 | 어렵다 (응답을 직접 복사해 다음 요청에) |
+| 환경 전환 (로컬/개발 서버) | `http-client.env.json` | Environments | 서버 주소마다 따로 열기 |
+| 문서 역할 | 약함 (요청 모음) | 컬렉션에 설명을 달 수 있음 | **강함** (API 목록 · 파라미터 · 응답 케이스) |
+| 코드와 어긋날 위험 | 있음 (코드 바뀌면 파일도 고쳐야) | 있음 (손으로 맞춰야) | **없음** (코드에서 바로 생성) |
+| 잘 맞는 곳 | 수업 실습, 개발 중 반복 호출, PR에 재현 요청 첨부 | QA 시나리오 테스트, 외부 API 시험 호출, 팀 공유 | 프론트 · 기획 · QA와 **API 약속 맞추기** |
+
+이벤트·비동기 실습에서 `.http` 파일을 쓴 이유가 여기 있다. 결제 → 결제 ID 꺼내기 → 그 ID로 조회하는 **순서 있는 시나리오**를 파일 하나에 적어 두고, 실습 코드와 함께 배포할 수 있다.
+
+```http
+### 1. 결제하기 → 202 Accepted
+POST http://localhost:8080/payments?enrollmentId=1&amount=100000
+
+> {% client.global.set("paymentId", response.body.paymentId); %}
+
+### 2. 3초 뒤 결제 조회 → COMPLETED (저장한 변수 사용)
+GET http://localhost:8080/payments/{{paymentId}}
+```
+
+`> {% ... %}`는 **응답 핸들러**다. 1번 요청의 응답 JSON에서 `paymentId`를 꺼내 전역 변수에 저장하고, 2번 요청은 `{{paymentId}}`로 그 값을 쓴다. (요청 줄 뒤에 `//` 주석을 붙이면 URL의 일부로 읽히니, 설명은 `###` 제목 줄에 적는다.)
+
+```mermaid
+flowchart LR
+    Q{"무엇을 하려는가?"}
+    Q -->|"API 약속을 다른 직군과 맞춘다"| S["Swagger UI<br/>명세서 URL 공유"]
+    Q -->|"개발하면서 반복 호출·재현"| H[".http 파일<br/>코드와 함께 커밋"]
+    Q -->|"여러 단계 시나리오 테스트·팀 공유"| P["Postman<br/>컬렉션 + 테스트 스크립트"]
+```
+
+> 💡 셋은 경쟁 관계가 아니라 **함께 쓴다.** 흔한 흐름은 이렇다. Swagger로 명세를 공유해 프론트와 key 이름 · 응답 케이스를 맞추고 → 백엔드는 `.http` 파일로 개발 중에 빠르게 호출하고 → QA는 Postman 컬렉션으로 시나리오를 돌린다. Postman은 `/v3/api-docs`(OpenAPI JSON)를 **Import**해서 컬렉션을 자동으로 만들 수도 있다.
+
+> ⚠️ **토큰 · 비밀번호를 요청 파일에 그대로 적지 말자.** `.http` 파일은 git에 올라가고, Postman 컬렉션은 클라우드에 저장된다. 비밀 값은 `.http`라면 git에서 제외한 `http-client.private.env.json`에, Postman이라면 환경 변수(현재 값)에 두고 `{{token}}`처럼 변수로 참조한다. VS Code를 쓴다면 **REST Client** 확장이 거의 같은 `.http` 문법을 지원한다.
+
 ---
 
 ## 7. 추가로 알아두면 좋은 것
@@ -435,6 +482,7 @@ flowchart TB
 - 상태 코드는 **프론트가 화면을 고르는 신호**다. 예상 가능한 실패는 4xx로 사실대로 알린다.
 - 응답 모양은 팀 안에서 통일한다. 에러는 표준 **`ProblemDetail`(RFC 9457)** 도 선택지다.
 - Swagger 명세서에 **실패 케이스까지** 적어야 프론트가 미리 대응할 수 있다.
+- API 호출 도구는 용도로 고른다. **Swagger UI**는 명세 공유, **`.http` 파일**은 코드와 함께 관리하는 개발용 요청, **Postman**은 시나리오 테스트와 팀 공유.
 
 ### 면접에서 나올 만한 질문
 
@@ -446,3 +494,6 @@ flowchart TB
 
 **Q. PUT과 PATCH, 멱등성 차이는?**
 PUT은 자원 전체를 교체하므로 여러 번 보내도 결과가 같다(멱등). PATCH는 일부 변경이고, "+100"처럼 상대적인 변경이면 멱등이 아니다. POST도 멱등이 아니어서 재시도 시 중복 생성을 막으려면 멱등 키가 필요하다.
+
+**Q. Swagger가 있는데 Postman이나 `.http` 파일을 따로 쓰는 이유는?**
+Swagger UI는 코드에서 자동 생성되는 명세서라 API 약속을 맞추는 데 강하지만, 요청을 저장하거나 여러 요청을 이어 붙인 시나리오를 돌리기는 어렵다. `.http` 파일은 요청을 코드와 함께 git으로 관리할 수 있고, Postman은 컬렉션 · 환경 변수 · 테스트 스크립트로 시나리오 테스트와 팀 공유에 강하다. 그래서 용도에 따라 함께 쓴다.
