@@ -1,0 +1,62 @@
+/* 모든 페이지가 함께 쓰는 디자인 토큰과 기본 스타일 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --primary:#17191c;      /* 버튼, 선택된 상태, 진행률 */
+  --on-primary:#ffffff;   /* primary 위의 글자 */
+  --accent:#1f4b8f;       /* 링크, 강조 글자 */
+  --accent-hover:#2563c9;
+  --accent-soft:#eef3fa;
+  --bg:#ffffff;
+  --bg-light:#f5f6f7;
+  --text:#17191c;
+  --text-sub:#3c424a;
+  --text-light:#5f6670;
+  --border:#e6e8eb;
+  --border-strong:#c4c8ce;
+  --holiday:#d43d2a;
+  --shadow-lg:0 6px 24px rgba(20,24,30,.12);
+}
+[data-theme="dark"]{
+  --primary:#f2f3f5;
+  --on-primary:#17191c;
+  --accent:#9dbdf2;
+  --accent-hover:#bcd3f8;
+  --accent-soft:#1e2734;
+  --bg:#131416;
+  --bg-light:#1d1f22;
+  --text:#f2f3f5;
+  --text-sub:#cdd1d6;
+  --text-light:#a3a9b2;
+  --border:#2b2e33;
+  --border-strong:#4a4f57;
+  --holiday:#ff7a68;
+  --shadow-lg:0 6px 24px rgba(0,0,0,.45);
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;letter-spacing:-.01em;word-break:keep-all}
+html{scrollbar-color:var(--border-strong) transparent}
+button,input{font-family:inherit;letter-spacing:inherit}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--accent-hover)}
+input::placeholder{color:var(--text-light)}
+:focus-visible{outline:2px solid var(--accent-hover);outline-offset:2px}
+
+/* 목록 줄 사이의 구분선은 마지막 줄에서 뺀다 */
+.rows>li:last-child,.rows-3>li:nth-child(3n){border-bottom:none!important}
+
+/* 좁은 화면: 옆 단을 아래(또는 위)로 쌓는다 */
+@media(max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr)!important}
+  .split>aside{position:static!important;max-height:none!important}
+  .split>.side{order:2}   /* 홈: 좁은 화면에서는 본문을 먼저 보여준다 */
+  .site-head{padding:8px 20px!important;gap:0 18px!important}
+  main{padding-left:20px!important;padding-right:20px!important}
+}
+@media(max-width:480px){
+  .site-head nav{gap:0 14px!important}
+  .hero-title{font-size:40px!important}
+  .stats{grid-template-columns:1fr 1fr!important;row-gap:16px}
+  .feature{grid-template-columns:minmax(0,1fr)!important}
+}

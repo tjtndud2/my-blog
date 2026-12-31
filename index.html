@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./theme.css">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -10,69 +11,61 @@
 <helmet>
 <title>Tech Blog</title>
 <script src="./blog-data.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--primary:#667eea;--primary-soft:rgba(102,126,234,0.07);--bg:#ffffff;--bg-light:#f8f8f8;--text:#1a1a1a;--text-light:#666666;--border:#e8e8e8;--shadow:0 2px 8px rgba(0,0,0,0.1);--shadow-lg:0 12px 24px rgba(0,0,0,0.08)}
-[data-theme="dark"]{--primary-soft:rgba(102,126,234,0.13);--bg:#0f0f0f;--bg-light:#1a1a1a;--text:#f0f0f0;--text-light:#b0b0b0;--border:#2a2a2a;--shadow:0 2px 8px rgba(0,0,0,0.3);--shadow-lg:0 12px 24px rgba(0,0,0,0.3)}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;line-height:1.6}
-a{color:var(--text);text-decoration:none}
-a:hover{color:var(--primary)}
-input::placeholder{color:var(--text-light);letter-spacing:.2px}
-</style>
+<script src="./post-map.js"></script>
 </helmet>
 <div style="background:var(--bg);color:var(--text);min-height:100vh;">
 <header style="background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;">
-  <div style="max-width:1200px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;">
-    <a href="#" style="font-size:1.5rem;font-weight:700;color:var(--text);white-space:nowrap;flex-shrink:0;">Tech Blog</a>
-    <nav style="display:flex;align-items:center;gap:2rem;">
-      <a href="#" style="position:relative;font-weight:500;color:var(--primary);">Home<span style="position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--primary);"></span></a>
-      <a href="blog.html" style="font-weight:500;color:var(--text);transition:color .3s;" style-hover="color:var(--primary);">Blog</a>
-      <a href="guestbook.html" style="font-weight:500;color:var(--text);transition:color .3s;" style-hover="color:var(--primary);">Guestbook</a>
-      <button onClick="{{ toggleTheme }}" aria-label="테마 전환" style="background:var(--bg);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all .3s;width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;color:var(--text);flex-shrink:0;" style-hover="border-color:var(--primary);"><sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></sc-if><sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></sc-if></button>
+  <div class="site-head" style="max-width:1200px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:4px 28px;">
+    <a href="#" style="font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--text);white-space:nowrap;flex-shrink:0;">Tech Blog</a>
+    <nav aria-label="주 메뉴" style="flex:1;display:flex;align-items:center;gap:0 22px;">
+      <a href="#" aria-current="page" style="min-height:44px;display:inline-flex;align-items:center;font-size:16px;color:var(--text);font-weight:700;">Home</a>
+      <a href="blog.html" style="min-height:44px;display:inline-flex;align-items:center;font-size:16px;color:var(--text);font-weight:500;" style-hover="color:var(--accent-hover);">Blog</a>
+      <a href="guestbook.html" style="min-height:44px;display:inline-flex;align-items:center;font-size:16px;color:var(--text);font-weight:500;" style-hover="color:var(--accent-hover);">Guestbook</a>
+      <button onClick="{{ toggleTheme }}" aria-label="테마 전환" style="margin-left:auto;background:none;border:none;border-radius:10px;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text);flex-shrink:0;" style-hover="background:var(--bg-light);"><sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg></sc-if><sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></sc-if></button>
     </nav>
   </div>
 </header>
 
-<main style="max-width:1440px;margin:0 auto;padding:3rem 2rem;min-height:calc(100vh - 200px);">
-  <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:2.5rem;align-items:start;">
-    <aside ref="{{ asideRef }}" style="position:sticky;top:90px;min-width:0;display:flex;flex-direction:column;gap:1rem;">
-      <div style="background:var(--bg-light);border-radius:12px;padding:.75rem;box-shadow:var(--shadow);color:var(--text);transition:all .3s;display:flex;flex-direction:column;gap:.65rem;" style-hover="box-shadow:var(--shadow-lg);">
-        <a href="https://github.com/tjtndud2" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:.8rem;color:var(--text);min-width:0;">
-        <img src="https://github.com/tjtndud2.png" alt="tjtndud2 프로필" width="52" height="52" style="width:52px;height:52px;border-radius:50%;border:2px solid var(--primary);object-fit:cover;flex-shrink:0;background:var(--border);">
+<main style="max-width:1200px;margin:0 auto;padding:44px 32px;min-height:calc(100vh - 200px);">
+  <div class="split" style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;align-items:start;">
+    <aside ref="{{ asideRef }}" class="side" style="position:sticky;top:90px;min-width:0;display:flex;flex-direction:column;gap:18px;">
+      <div style="border:1px solid var(--border);border-radius:14px;padding:20px 22px 10px;display:flex;flex-direction:column;">
+        <a href="https://github.com/tjtndud2" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;color:var(--text);min-width:0;padding-bottom:14px;">
+        <img src="https://github.com/tjtndud2.png" alt="tjtndud2 프로필" width="52" height="52" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--border);">
         <div style="display:flex;flex-direction:column;gap:.15rem;min-width:0;">
-          <span style="font-size:1rem;font-weight:700;color:var(--text);white-space:nowrap;">{{ profileName }}</span>
+          <span style="font-size:17px;font-weight:700;color:var(--text);white-space:nowrap;">{{ profileName }}</span>
           <span style="display:flex;align-items:center;gap:.3rem;font-size:.8rem;color:var(--text-light);white-space:nowrap;"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"></path></svg>@tjtndud2</span>
         </div>
       </a>
-        <a href="{{ songUrl }}" target="_blank" rel="noopener" title="오늘의 추천곡" style="display:flex;align-items:center;gap:.45rem;padding:.5rem .6rem;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;color:var(--text-light);min-width:0;" style-hover="color:var(--primary);border-color:var(--primary);">
-          <span style="display:flex;color:var(--primary);"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span>
-          <span style="flex-shrink:0;font-weight:600;white-space:nowrap;">오늘의 추천곡</span>
-          <span style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--text);">{{ songTitle }}</span>
+        <a href="{{ songUrl }}" target="_blank" rel="noopener" title="오늘의 추천곡" style="display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--border);font-size:14px;color:var(--text-light);min-width:0;" style-hover="color:var(--accent-hover);">
+          <span style="display:flex;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span>
+          <span style="flex-shrink:0;white-space:nowrap;">오늘의 추천곡</span>
+          <span style="flex:1;text-align:right;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--text);">{{ songTitle }}</span>
         </a>
-        <a href="{{ foodUrl }}" target="_blank" rel="noopener" title="오늘의 추천 음식" style="display:flex;align-items:center;gap:.45rem;padding:.5rem .6rem;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-size:.8rem;color:var(--text-light);min-width:0;margin-top:-.3rem;" style-hover="color:var(--primary);border-color:var(--primary);">
-          <span style="display:flex;color:var(--primary);"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M3 11h18a9 9 0 0 1-18 0z"></path><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"></path></svg></span>
-          <span style="flex-shrink:0;font-weight:600;white-space:nowrap;">오늘의 추천 음식</span>
-          <span style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--text);">{{ foodTitle }}</span>
+        <a href="{{ foodUrl }}" target="_blank" rel="noopener" title="오늘의 추천 음식" style="display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--border);font-size:14px;color:var(--text-light);min-width:0;" style-hover="color:var(--accent-hover);">
+          <span style="display:flex;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M3 11h18a9 9 0 0 1-18 0z"></path><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"></path></svg></span>
+          <span style="flex-shrink:0;white-space:nowrap;">오늘의 추천 음식</span>
+          <span style="flex:1;text-align:right;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--text);">{{ foodTitle }}</span>
         </a>
       </div>
-      <section style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.85rem;transition:box-shadow .25s;" style-hover="box-shadow:var(--shadow-lg);">
-        <div style="display:flex;align-items:baseline;gap:.5rem;padding-bottom:.6rem;border-bottom:1px solid var(--border);">
-          <h3 style="font-size:1.05rem;font-weight:700;color:var(--text);white-space:nowrap;">Guestbook</h3>
-          <span style="font-size:.8rem;color:var(--text-light);white-space:nowrap;">{{ guestCount }}</span>
-          <a href="guestbook.html" style="margin-left:auto;font-size:.78rem;color:var(--primary);white-space:nowrap;" style-hover="text-decoration:underline;">All</a>
+      <section style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <h3 style="font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--text);white-space:nowrap;">Guestbook</h3>
+          <span style="font-size:14px;color:var(--text-light);white-space:nowrap;">{{ guestCount }}</span>
+          <a href="guestbook.html" style="margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:600;white-space:nowrap;" style-hover="color:var(--accent-hover);">All<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></a>
         </div>
         <form onSubmit="{{ submitGuest }}" style="display:flex;flex-direction:column;gap:.5rem;">
-          <input type="text" value="{{ guestInput }}" onInput="{{ onGuestInput }}" maxlength="120" placeholder="한 줄 메시지" aria-label="방명록 메시지" style="width:100%;padding:9px 16px;border:2px solid var(--primary);border-radius:25px;background:var(--bg-light);color:var(--text);font-size:.88rem;outline:none;">
-          <button type="submit" style="padding:8px 12px;border:2px solid var(--primary);background:var(--primary);color:#fff;border-radius:25px;cursor:pointer;font-size:.85rem;font-weight:600;white-space:nowrap;">남기기</button>
+          <input type="text" value="{{ guestInput }}" onInput="{{ onGuestInput }}" maxlength="120" placeholder="한 줄 메시지" aria-label="방명록 메시지" style="width:100%;min-height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--text);font-size:15px;">
+          <button type="submit" style="min-height:44px;padding:0 14px;border:none;background:var(--primary);color:var(--on-primary);border-radius:10px;cursor:pointer;font-size:15px;font-weight:600;white-space:nowrap;">남기기</button>
           <p style="color:var(--text-light);font-size:.75rem;line-height:1.4;text-align:center;">GitHub 계정으로 남겨집니다.</p>
         </form>
-        <ul style="list-style:none;display:flex;flex-direction:column;max-height:320px;overflow-y:auto;">
+        <ul style="list-style:none;display:flex;flex-direction:column;max-height:320px;overflow-y:auto;scrollbar-width:thin;">
           <sc-for list="{{ guests }}" as="g" hint-placeholder-count="0">
             <li style="display:flex;gap:.6rem;align-items:flex-start;padding:.65rem 0;border-top:1px solid var(--border);">
-              <img src="{{ g.avatar }}" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--border);flex-shrink:0;">
+              <img src="{{ g.avatar }}" alt="" width="30" height="30" style="width:30px;height:30px;border-radius:50%;flex-shrink:0;">
               <div style="display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1;">
                 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;">
-                  <a href="{{ g.url }}" target="_blank" rel="noopener" style="font-weight:700;font-size:.85rem;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" style-hover="color:var(--primary);">{{ g.login }}</a>
+                  <a href="{{ g.url }}" target="_blank" rel="noopener" style="font-weight:700;font-size:.85rem;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" style-hover="color:var(--accent);">{{ g.login }}</a>
                   <span style="font-size:.72rem;color:var(--text-light);white-space:nowrap;">{{ g.date }}</span>
                 </div>
                 <p style="color:var(--text);font-size:.85rem;line-height:1.45;word-break:break-word;">{{ g.msg }}</p>
@@ -90,96 +83,95 @@ input::placeholder{color:var(--text-light);letter-spacing:.2px}
           <p style="text-align:center;padding:.5rem 0;color:var(--text-light);font-size:.82rem;">아직 방문 기록이 없습니다.</p>
         </sc-if>
       </section>
-      <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--border);">
-          <span style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--text-light);white-space:nowrap;"><span style="width:6px;height:6px;border-radius:50%;background:var(--primary);"></span>오늘 방문자</span>
-          <span style="font-size:1.25rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;">{{ visitToday }}</span>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:13px 22px;border-bottom:1px solid var(--border);">
+          <span style="display:flex;align-items:center;font-size:15px;color:var(--text-light);white-space:nowrap;">오늘 방문자</span>
+          <span style="font-size:19px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;">{{ visitToday }}</span>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1.1rem;">
-          <span style="display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--text-light);white-space:nowrap;"><span style="width:6px;height:6px;border-radius:50%;background:var(--border);"></span>누적 방문자</span>
-          <span style="font-size:1.25rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;">{{ visitTotal }}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:13px 22px;">
+          <span style="display:flex;align-items:center;font-size:15px;color:var(--text-light);white-space:nowrap;">누적 방문자</span>
+          <span style="font-size:19px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;">{{ visitTotal }}</span>
         </div>
       </div>
-      <section style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.85rem;">
-        <div style="padding-bottom:.6rem;border-bottom:1px solid var(--border);">
-          <h3 style="font-size:1.05rem;font-weight:700;color:var(--text);white-space:nowrap;">Skills</h3>
+      <section style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <h3 style="font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--text);white-space:nowrap;">Skills</h3>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#Git</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#GitHub</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#GitFlow</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#GitHubFlow</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#Markdown</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#Mermaid</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#GitHubPages</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#VSCode</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#HTML</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#CSS</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#TailwindCSS</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#PostgreSQL</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#Vercel</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#Java</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#IntelliJ</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#MySQL</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#SQL</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#JDBC</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#Servlet</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#Spring</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#SpringBoot</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#SpringMVC</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#Thymeleaf</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#JPA</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#SpringSecurity</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#JavaScript</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#React</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#TypeScript</span>
-          <span style="background:var(--bg-light);color:var(--primary);border:1px solid var(--primary);padding:.15rem .6rem;border-radius:20px;font-size:.75rem;white-space:nowrap;">#NextJS</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#Git</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#GitHub</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#GitFlow</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#GitHubFlow</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#Markdown</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#Mermaid</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#GitHubPages</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#VSCode</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#HTML</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#CSS</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#TailwindCSS</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#PostgreSQL</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#Vercel</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#Java</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#IntelliJ</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#MySQL</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#SQL</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#JDBC</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#Servlet</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#Spring</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#SpringBoot</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#SpringMVC</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#Thymeleaf</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#JPA</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#SpringSecurity</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#JavaScript</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#React</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#TypeScript</span>
+          <span style="background:var(--bg-light);color:var(--text-sub);padding:3px 9px;border-radius:8px;font-size:13px;font-weight:500;white-space:nowrap;">#NextJS</span>
         </div>
       </section>
     </aside>
     <div style="min-width:0;">
-  <h1 style="font-size:2.8em;font-weight:900;margin-bottom:30px;text-align:center;letter-spacing:-1px;">sooyoung's blog</h1>
+  <h1 class="hero-title" style="font-size:56px;font-weight:700;margin-bottom:20px;letter-spacing:-.04em;line-height:1.2;">sooyoung's blog</h1>
 
-  <div style="display:flex;justify-content:center;align-items:center;margin-bottom:30px;">
-    <form action="#" method="get" style="width:100%;max-width:400px;position:relative;">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#667eea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);pointer-events:none;"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg>
-      <input type="search" name="q" placeholder="Search" aria-label="글 검색" style="width:100%;padding:12px 18px 12px 46px;border:2px solid var(--primary);border-radius:25px;background-color:var(--bg-light);color:var(--text);font-size:1rem;transition:all .3s;outline:none;" style-focus="box-shadow:0 0 0 3px rgba(102,126,234,0.1);">
-    </form>
-  </div>
+  <form action="blog.html" method="get" style="max-width:510px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:14px;background:var(--bg);border:1px solid var(--border);box-shadow:var(--shadow-lg);">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.3-4.3"></path></svg>
+    <input type="search" name="q" placeholder="글 제목이나 태그를 찾아보세요" aria-label="글 검색" style="flex:1;min-width:0;min-height:44px;border:none;background:transparent;color:var(--text);font-size:16px;font-weight:500;outline:none;">
+    <button type="submit" style="min-height:44px;padding:0 20px;border:none;border-radius:10px;background:var(--primary);color:var(--on-primary);font-size:16px;font-weight:600;cursor:pointer;flex-shrink:0;">찾기</button>
+  </form>
 
-  <div style="margin:3rem 0;">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;margin-bottom:2rem;">
-      <div style="order:2;padding:2rem 0;display:flex;align-items:center;justify-content:center;">
+  <div style="margin:44px 0 0;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;">
+      <div style="order:2;padding:22px 24px;border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;">
         <div style="display:flex;flex-direction:column;gap:2rem;align-items:center;width:100%;">
           <div style="position:relative;width:200px;height:200px;">
             <svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg);">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="var(--border)" stroke-width="8"></circle>
-              <circle cx="50" cy="50" r="45" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="{{ dashOffset }}" style="transition:stroke-dashoffset 1s ease;"></circle>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="var(--border)" stroke-width="6"></circle>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="{{ dashOffset }}" style="transition:stroke-dashoffset 1s ease;"></circle>
             </svg>
             <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
-              <div style="font-size:2rem;font-weight:700;color:var(--primary);white-space:nowrap;"><span>{{ dayCount }}</span><span style="font-size:.9rem;color:var(--text-light);margin-left:.3rem;">일차</span></div>
+              <div style="font-size:40px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;"><span>{{ dayCount }}</span><span style="font-size:16px;font-weight:600;letter-spacing:-.01em;color:var(--text-light);margin-left:4px;">일차</span></div>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:1rem;width:100%;max-width:420px;">
-            <span style="font-size:.9em;color:var(--text-light);min-width:50px;">진행률</span>
-            <div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;">
-              <div style="height:100%;width:{{ percentStr }};background:linear-gradient(90deg,var(--primary),#8b9ef5);border-radius:4px;transition:width .5s ease;"></div>
+            <span style="font-size:15px;color:var(--text-light);">진행률</span>
+            <div style="flex:1;height:6px;background:var(--border);border-radius:4px;overflow:hidden;">
+              <div style="height:100%;width:{{ percentStr }};background:var(--primary);border-radius:4px;transition:width .5s ease;"></div>
             </div>
-            <div style="min-width:40px;text-align:right;font-weight:600;color:var(--primary);">{{ percentStr }}</div>
+            <div style="min-width:40px;text-align:right;font-weight:700;">{{ percentStr }}</div>
           </div>
         </div>
       </div>
 
-      <div style="order:1;width:100%;max-width:440px;justify-self:start;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:box-shadow .25s;" style-hover="box-shadow:var(--shadow-lg);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
-          <div style="font-size:1.35rem;font-weight:700;letter-spacing:-.01em;color:var(--text);white-space:nowrap;flex-shrink:0;">{{ monthLabel }}</div>
+      <div style="order:1;width:100%;border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div style="font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--text);white-space:nowrap;flex-shrink:0;">{{ monthLabel }}</div>
           <div style="display:flex;gap:.25rem;">
-            <button onClick="{{ prevMonth }}" aria-label="이전 달" style="background:none;border:none;cursor:pointer;color:var(--text-light);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:color .2s;" style-hover="color:var(--primary);"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
-            <button onClick="{{ nextMonth }}" aria-label="다음 달" style="background:none;border:none;cursor:pointer;color:var(--text-light);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:color .2s;" style-hover="color:var(--primary);"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+            <button onClick="{{ prevMonth }}" aria-label="이전 달" style="background:none;border:none;cursor:pointer;color:var(--text-light);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:color .2s;" style-hover="color:var(--accent);"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+            <button onClick="{{ nextMonth }}" aria-label="다음 달" style="background:none;border:none;cursor:pointer;color:var(--text-light);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:color .2s;" style-hover="color:var(--accent);"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:.5rem;text-align:center;color:var(--text-light);font-size:.75rem;font-weight:500;letter-spacing:.05em;">
-          <div style="color:#e5484d;">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+          <div style="color:var(--holiday);">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(7,1fr);row-gap:.25rem;">
           <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
@@ -187,10 +179,10 @@ input::placeholder{color:var(--text-light);letter-spacing:.2px}
               <div style="height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.92rem;color:var(--border);"><span>{{ d.n }}</span><span style="width:4px;height:4px;"></span></div>
             </sc-if>
             <sc-if value="{{ d.today }}" hint-placeholder-val="{{ false }}">
-              <div style="position:relative;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.92rem;color:var(--primary);font-weight:700;"><span>{{ d.n }}</span><sc-if value="{{ d.goal }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 48 44" width="46" height="42" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;overflow:visible;" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C38 4 45 14 43 24C41 35 29 40 19 38C8 36 3 26 6 16C9 8 18 4 27 6"></path><path d="M22 4C36 3 46 12 44 23C42 34 31 41 20 39C9 38 2 28 5 17C8 8 17 3 30 5" opacity=".85"></path><path d="M25 7C37 6 44 16 42 25C40 34 28 40 18 37C9 35 4 25 7 15C10 9 20 4 29 7" opacity=".7"></path></svg></sc-if><sc-if value="{{ d.posted }}" hint-placeholder-val="{{ false }}"><span style="width:4px;height:4px;border-radius:50%;background:var(--primary);"></span></sc-if><sc-if value="{{ d.notPosted }}" hint-placeholder-val="{{ true }}"><span style="width:14px;height:2px;border-radius:1px;background:var(--primary);"></span></sc-if></div>
+              <div style="position:relative;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.92rem;font-weight:700;"><span style="width:32px;height:32px;margin:-4px 0;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;">{{ d.n }}</span><sc-if value="{{ d.goal }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 48 44" width="46" height="42" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;overflow:visible;" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C38 4 45 14 43 24C41 35 29 40 19 38C8 36 3 26 6 16C9 8 18 4 27 6"></path><path d="M22 4C36 3 46 12 44 23C42 34 31 41 20 39C9 38 2 28 5 17C8 8 17 3 30 5" opacity=".85"></path><path d="M25 7C37 6 44 16 42 25C40 34 28 40 18 37C9 35 4 25 7 15C10 9 20 4 29 7" opacity=".7"></path></svg></sc-if><sc-if value="{{ d.posted }}" hint-placeholder-val="{{ false }}"><span style="width:4px;height:4px;border-radius:50%;background:var(--accent-hover);"></span></sc-if><sc-if value="{{ d.notPosted }}" hint-placeholder-val="{{ true }}"><span style="width:4px;height:4px;"></span></sc-if></div>
             </sc-if>
             <sc-if value="{{ d.normal }}" hint-placeholder-val="{{ true }}">
-              <div title="{{ d.goalTitle }}" style="position:relative;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.92rem;color:{{ d.color }};"><span>{{ d.n }}</span><sc-if value="{{ d.goal }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 48 44" width="49" height="42" aria-hidden="true" style="position: absolute; left: 51%; top: 42%; transform: translate(-50%,-50%) rotate(-8deg); pointer-events: none; overflow: visible" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C38 4 45 14 43 24C41 35 29 40 19 38C8 36 3 26 6 16C9 8 18 4 27 6"></path><path d="M22 4C36 3 46 12 44 23C42 34 31 41 20 39C9 38 2 28 5 17C8 8 17 3 30 5" opacity=".85"></path><path d="M25 7C37 6 44 16 42 25C40 34 28 40 18 37C9 35 4 25 7 15C10 9 20 4 29 7" opacity=".7"></path></svg></sc-if><sc-if value="{{ d.posted }}" hint-placeholder-val="{{ false }}"><span style="width:4px;height:4px;border-radius:50%;background:var(--primary);"></span></sc-if><sc-if value="{{ d.notPosted }}" hint-placeholder-val="{{ true }}"><span style="width:4px;height:4px;"></span></sc-if></div>
+              <div title="{{ d.goalTitle }}" style="position:relative;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.92rem;color:{{ d.color }};"><span>{{ d.n }}</span><sc-if value="{{ d.goal }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 48 44" width="49" height="42" aria-hidden="true" style="position: absolute; left: 51%; top: 42%; transform: translate(-50%,-50%) rotate(-8deg); pointer-events: none; overflow: visible" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C38 4 45 14 43 24C41 35 29 40 19 38C8 36 3 26 6 16C9 8 18 4 27 6"></path><path d="M22 4C36 3 46 12 44 23C42 34 31 41 20 39C9 38 2 28 5 17C8 8 17 3 30 5" opacity=".85"></path><path d="M25 7C37 6 44 16 42 25C40 34 28 40 18 37C9 35 4 25 7 15C10 9 20 4 29 7" opacity=".7"></path></svg></sc-if><sc-if value="{{ d.posted }}" hint-placeholder-val="{{ false }}"><span style="width:4px;height:4px;border-radius:50%;background:var(--accent-hover);"></span></sc-if><sc-if value="{{ d.notPosted }}" hint-placeholder-val="{{ true }}"><span style="width:4px;height:4px;"></span></sc-if></div>
             </sc-if>
           </sc-for>
         </div>
@@ -198,69 +190,155 @@ input::placeholder{color:var(--text-light);letter-spacing:.2px}
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:2rem 0;">
-    <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .25s;" style-hover="box-shadow:var(--shadow-lg);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--primary-soft);border-bottom:1px solid var(--border);padding:.85rem 1.2rem;">
-        <h3 style="display:flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:700;letter-spacing:.02em;color:var(--text);"><span style="color:var(--primary);display:flex;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>Module</h3>
+  <sc-if value="{{ hasPosts }}" hint-placeholder-val="{{ true }}">
+    <dl class="stats" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;padding:20px 0;border-radius:14px;background:var(--bg-light);">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column-reverse;padding:0 24px;"><dt style="font-size:14px;color:var(--text-light);">{{ s.label }}</dt><dd style="font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.35;">{{ s.n }}<span style="margin-left:2px;font-size:15px;font-weight:600;letter-spacing:-.01em;">{{ s.unit }}</span></dd></div>
+      </sc-for>
+    </dl>
+  </sc-if>
+
+  <section style="margin:44px 0 0;">
+    <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;">배움 지도</h2>
+    <p style="margin:2px 0 16px;font-size:15px;color:var(--text-light);">점 하나가 글 한 편이에요. 첫 글부터 지금까지 지도가 자라나요.</p>
+    <div style="border-radius:16px;overflow:hidden;background:#17191c;color:#fff;border:1px solid var(--border);">
+      <canvas ref="{{ mapRef }}" class="post-map" role="img" aria-label="주제별로 모은 글 지도. 같은 글은 아래 주제별로 보기에서도 찾을 수 있습니다." style="display:block;width:100%;height:520px;"></canvas>
+      <div aria-live="polite" style="min-height:92px;display:flex;align-items:center;gap:16px;margin-top:4px;padding:14px 24px 18px;border-top:1px solid #2b2e33;">
+        <sc-if value="{{ mapSel }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+            <b style="font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.45;">{{ mapSelTitle }}</b>
+            <span style="font-size:14px;color:#c9cdd3;">{{ mapSelMeta }}</span>
+          </div>
+          <a href="{{ mapSelHref }}" style="min-height:44px;flex-shrink:0;display:inline-flex;align-items:center;gap:2px;padding:0 10px 0 16px;border-radius:10px;background:#fff;color:#17191c;font-size:15px;font-weight:600;">{{ mapSelCta }}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></a>
+        </sc-if>
+        <sc-if value="{{ mapNoSel }}" hint-placeholder-val="{{ true }}">
+          <span style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#c9cdd3;">
+            <span style="display:inline-flex;align-items:center;gap:7px;"><i style="width:9px;height:9px;border-radius:50%;background:#c9cdd3;"></i>공부한 글</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;"><i style="width:9px;height:9px;border-radius:50%;background:#facc15;"></i>팀 프로젝트 글</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;"><i style="width:16px;height:1.5px;background:#8a9099;"></i>태그가 이어진 주제</span>
+            <span>점이나 주제를 눌러 보세요.</span>
+          </span>
+        </sc-if>
       </div>
-      <ul style="list-style:none;padding:.5rem 1.2rem 1rem;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:1.5rem;">
+    </div>
+  </section>
+
+  <section style="margin:44px 0 0;display:flex;flex-direction:column;gap:16px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;">팀 프로젝트</h2>
+      <a href="blog.html#sec-3" style="display:inline-flex;align-items:center;gap:2px;font-size:15px;font-weight:600;white-space:nowrap;" style-hover="color:var(--accent-hover);">모두 보기<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></a>
+    </div>
+    <a href="{{ mainProject.href }}" class="feature" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border-radius:16px;overflow:hidden;background:#17191c;color:#fff;">
+      <span style="display:flex;flex-direction:column;justify-content:center;gap:8px;padding:28px;">
+        <span style="font-size:14px;font-weight:500;color:#c9cdd3;">{{ mainProject.when }}</span>
+        <b style="font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.2;">{{ mainProject.name }}</b>
+        <span style="font-size:16px;line-height:1.55;color:#e6e8eb;">{{ mainProject.desc }}</span>
+        <span style="margin-top:8px;display:inline-flex;align-items:center;gap:2px;font-size:15px;font-weight:600;">소개 글 읽기<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></span>
+      </span>
+      <img src="./showcase/keepsy/assets/dashboard-D3JjUG6o.jpg" alt="Keepsy 대시보드 화면" loading="lazy" style="display:block;width:100%;height:100%;min-height:240px;object-fit:cover;object-position:left top;">
+    </a>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;">
+      <sc-for list="{{ subProjects }}" as="p" hint-placeholder-count="2">
+        <a href="{{ p.href }}" style="display:flex;flex-direction:column;gap:4px;padding:20px 24px;border:1px solid var(--border);border-radius:14px;color:var(--text);" style-hover="border-color:var(--primary);">
+          <span style="font-size:14px;color:var(--text-light);">{{ p.when }}</span>
+          <b style="font-size:19px;font-weight:700;letter-spacing:-.02em;">{{ p.name }}</b>
+          <span style="font-size:15px;color:var(--text-sub);">{{ p.desc }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <h2 style="margin:44px 0 0;font-size:24px;font-weight:700;letter-spacing:-.02em;">글 모아보기</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin:16px 0 0;">
+    <div style="min-width:0;border:1px solid var(--border);border-radius:14px;padding:18px 24px 10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;margin-bottom:4px;">
+        <h3 style="font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--text);">Module</h3>
+      </div>
+      <ul class="rows-3" style="list-style:none;font-size:15px;display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:1.5rem;">
         <sc-for list="{{ moduleItems }}" as="it" hint-placeholder-count="5">
-          <li style="display:flex;gap:.65rem;align-items:baseline;padding:.5rem 0;color:var(--text-light);min-width:0;"><span style="color:var(--primary);font-weight:700;flex-shrink:0;">-</span><a href="{{ it.href }}" style="font-size:.91rem;color:var(--text-light);transition:color .2s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" style-hover="color:var(--primary);text-decoration:underline;">{{ it.title }}</a></li>
+          <li style="display:flex;min-width:0;border-bottom:1px solid var(--border);"><a href="{{ it.href }}" style="flex:1;padding:11px 0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" style-hover="color:var(--accent-hover);">{{ it.title }}</a></li>
         </sc-for>
       </ul>
     </div>
 
-    <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .25s;" style-hover="box-shadow:var(--shadow-lg);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--primary-soft);border-bottom:1px solid var(--border);padding:.85rem 1.2rem;">
-        <h3 style="display:flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:700;letter-spacing:.02em;color:var(--text);"><span style="color:var(--primary);display:flex;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>Study Notes</h3>
-        <a href="blog.html#sec-1" style="font-size:.78rem;color:var(--primary);white-space:nowrap;" style-hover="text-decoration:underline;">More</a>
+    <div style="min-width:0;border:1px solid var(--border);border-radius:14px;padding:18px 24px 10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;margin-bottom:4px;">
+        <h3 style="font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--text);">Study Notes</h3>
+        <a href="blog.html#sec-1" style="display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:600;white-space:nowrap;" style-hover="color:var(--accent-hover);">More<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></a>
       </div>
-      <ul style="list-style:none;padding:.5rem 1.2rem 1rem;font-size:.91rem;">
+      <ul class="rows" style="list-style:none;font-size:15px;">
         <sc-for list="{{ studyItems }}" as="it" hint-placeholder-count="3">
-          <li style="display:flex;gap:.65rem;align-items:baseline;padding:.5rem 0;color:var(--text-light);"><span style="color:var(--primary);font-weight:700;flex-shrink:0;">-</span><a href="{{ it.href }}" style="color:var(--text-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;" style-hover="color:var(--primary);text-decoration:underline;">{{ it.title }}</a></li>
+          <li style="display:flex;min-width:0;border-bottom:1px solid var(--border);"><a href="{{ it.href }}" style="flex:1;padding:11px 0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;" style-hover="color:var(--accent-hover);">{{ it.title }}</a></li>
         </sc-for>
       </ul>
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin:2rem 0;">
-    <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .25s;" style-hover="box-shadow:var(--shadow-lg);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--primary-soft);border-bottom:1px solid var(--border);padding:.85rem 1.2rem;">
-        <h3 style="display:flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:700;letter-spacing:.02em;color:var(--text);"><span style="color:var(--primary);display:flex;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>Assignments</h3>
-        <a href="blog.html#sec-2" style="font-size:.78rem;color:var(--primary);white-space:nowrap;" style-hover="text-decoration:underline;">More</a>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin:24px 0 0;">
+    <div style="min-width:0;border:1px solid var(--border);border-radius:14px;padding:18px 24px 10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;margin-bottom:4px;">
+        <h3 style="font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--text);">Assignments</h3>
+        <a href="blog.html#sec-2" style="display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:600;white-space:nowrap;" style-hover="color:var(--accent-hover);">More<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></a>
       </div>
-      <ul style="list-style:none;padding:.5rem 1.2rem 1rem;font-size:.91rem;">
+      <ul class="rows" style="list-style:none;font-size:15px;">
         <sc-for list="{{ assignItems }}" as="it" hint-placeholder-count="3">
-          <li style="display:flex;gap:.65rem;align-items:baseline;padding:.5rem 0;color:var(--text-light);"><span style="color:var(--primary);font-weight:700;flex-shrink:0;">-</span><a href="{{ it.href }}" style="color:var(--text-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;" style-hover="color:var(--primary);text-decoration:underline;">{{ it.title }}</a></li>
+          <li style="display:flex;min-width:0;border-bottom:1px solid var(--border);"><a href="{{ it.href }}" style="flex:1;padding:11px 0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;" style-hover="color:var(--accent-hover);">{{ it.title }}</a></li>
         </sc-for>
       </ul>
     </div>
 
-    <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .25s;" style-hover="box-shadow:var(--shadow-lg);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:var(--primary-soft);border-bottom:1px solid var(--border);padding:.85rem 1.2rem;">
-        <h3 style="display:flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:700;letter-spacing:.02em;color:var(--text);"><span style="color:var(--primary);display:flex;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>Projects</h3>
-        <a href="blog.html#sec-3" style="font-size:.78rem;color:var(--primary);white-space:nowrap;" style-hover="text-decoration:underline;">More</a>
+    <div style="min-width:0;border:1px solid var(--border);border-radius:14px;padding:18px 24px 10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px;margin-bottom:4px;">
+        <h3 style="font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--text);">Projects</h3>
+        <a href="blog.html#sec-3" style="display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:600;white-space:nowrap;" style-hover="color:var(--accent-hover);">More<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></a>
       </div>
-      <ul style="list-style:none;padding:.5rem 1.2rem 1rem;font-size:.91rem;">
+      <ul class="rows" style="list-style:none;font-size:15px;">
         <sc-for list="{{ projectItems }}" as="it" hint-placeholder-count="3">
-          <li style="display:flex;gap:.65rem;align-items:baseline;padding:.5rem 0;color:var(--text-light);"><span style="color:var(--primary);font-weight:700;flex-shrink:0;">-</span><a href="{{ it.href }}" style="color:var(--text-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;" style-hover="color:var(--primary);text-decoration:underline;">{{ it.title }}</a></li>
+          <li style="display:flex;min-width:0;border-bottom:1px solid var(--border);"><a href="{{ it.href }}" style="flex:1;padding:11px 0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;" style-hover="color:var(--accent-hover);">{{ it.title }}</a></li>
         </sc-for>
       </ul>
       <sc-if value="{{ projectEmpty }}" hint-placeholder-val="{{ false }}">
-        <p style="padding:0 1.2rem 1rem;color:var(--text-light);font-size:.88rem;">아직 글이 없습니다.</p>
+        <p style="padding:11px 0;color:var(--text-light);font-size:15px;">아직 글이 없습니다.</p>
       </sc-if>
     </div>
   </div>
+
+  <sc-if value="{{ hasPosts }}" hint-placeholder-val="{{ true }}">
+    <section style="margin:44px 0 0;">
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;">오늘 다시 볼 글</h2>
+      <p style="margin:2px 0 6px;font-size:15px;color:var(--text-light);">지난 학습 글에서 날마다 세 편을 골라 보여줘요.</p>
+      <ul class="rows" style="list-style:none;">
+        <sc-for list="{{ reviewItems }}" as="p" hint-placeholder-count="3">
+          <li style="border-bottom:1px solid var(--border);">
+            <a href="{{ p.href }}" style="display:flex;flex-direction:column;gap:2px;padding:15px 0;">
+              <span style="font-size:14px;font-weight:600;color:var(--accent);">{{ p.topic }}</span>
+              <b style="font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.45;">{{ p.name }}</b>
+              <span style="font-size:14px;color:var(--text-light);">{{ p.date }}</span>
+            </a>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <section style="margin:38px 0 0;display:flex;flex-direction:column;gap:16px;">
+      <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;">주제별로 보기</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <sc-for list="{{ topics }}" as="k" hint-placeholder-count="12">
+          <a href="{{ k.href }}" style="min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 14px;border:1px solid var(--border-strong);border-radius:10px;font-size:15px;font-weight:600;" style-hover="border-color:var(--primary);">{{ k.name }}<span style="font-weight:500;color:var(--text-light);">{{ k.count }}</span></a>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
 
     </div>
   </div>
 </main>
 
 <sc-if value="{{ atBottom }}" hint-placeholder-val="{{ false }}">
-  <button onClick="{{ toTop }}" aria-label="맨 위로" style="position:fixed;right:2rem;bottom:2rem;z-index:200;width:48px;height:48px;border-radius:50%;border:2px solid var(--primary);background:var(--bg);color:var(--primary);box-shadow:var(--shadow-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;" style-hover="background:var(--primary);color:#fff;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+  <button onClick="{{ toTop }}" aria-label="맨 위로" style="position:fixed;right:2rem;bottom:2rem;z-index:200;width:48px;height:48px;border-radius:50%;border:none;background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
 </sc-if>
 
-<footer style="background:var(--bg-light);border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--text-light);margin-top:3rem;">
+<footer style="border-top:1px solid var(--border);padding:28px 32px;text-align:center;font-size:14px;color:var(--text-light);margin-top:3rem;">
   <p>© 2026 Tech Blog. All rights reserved.</p>
 </footer>
 </div>
@@ -268,7 +346,7 @@ input::placeholder{color:var(--text-light);letter-spacing:.2px}
 <script type="text/x-dc" data-dc-script data-props="{&quot;startDate&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-08-26&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;totalDays&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:175,&quot;min&quot;:1,&quot;max&quot;:1000,&quot;tsType&quot;:&quot;number&quot;}}">
 // 대한민국 공휴일 (관공서의 공휴일에 관한 규정 기준, 대체공휴일 포함)
 const KR_HOLIDAYS = {"2025-01-01":"신정","2025-01-27":"임시공휴일","2025-01-28":"설날 연휴","2025-01-29":"설날","2025-01-30":"설날 연휴","2025-03-01":"삼일절","2025-03-03":"대체공휴일","2025-05-05":"어린이날·부처님오신날","2025-05-06":"대체공휴일","2025-06-03":"대통령선거일","2025-06-06":"현충일","2025-08-15":"광복절","2025-10-03":"개천절","2025-10-05":"추석 연휴","2025-10-06":"추석","2025-10-07":"추석 연휴","2025-10-08":"대체공휴일","2025-10-09":"한글날","2025-12-25":"성탄절","2026-01-01":"신정","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴","2026-03-01":"삼일절","2026-03-02":"대체공휴일","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"대체공휴일","2026-06-03":"전국동시지방선거","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"대체공휴일","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴","2026-10-03":"개천절","2026-10-05":"대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절","2027-01-01":"신정","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"대체공휴일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일"};
-const HOLIDAY_RED = '#e5484d';
+const HOLIDAY_RED = 'var(--holiday)';
 const GOAL_DATE = '2027-02-16';
 
 const getData = () => window.BLOG_DATA || { posts: [], modules: [] };
@@ -315,6 +393,15 @@ const pickToday = (list, dayKey, salt) => {
   return list[h % list.length];
 };
 
+// 홈 '팀 프로젝트' 목록. 첫 번째가 큰 카드로 표시됨
+const PROJECTS = [
+  { name: 'Keepsy', when: 'Module 3 팀 프로젝트', desc: '뷰티샵 고객 기록을 재방문으로 잇는 CRM', file: '2026-12-10-keepsy-01-overview-showcase.md' },
+  { name: 'MoneyBeetle', when: 'Module 2 팀 프로젝트', desc: '공부할수록 내 집에 가까워지는 LMS', file: '2026-11-07-moneybeetle-planning-design.md' },
+  { name: 'Washed', when: 'Module 1 팀 프로젝트', desc: '기숙사 세탁실 줄서기를 서버로 옮긴 서비스', file: '2026-10-10-washed-project-retrospective.md' }
+].map(p => ({ ...p, href: 'post.html?f=' + encodeURIComponent(p.file) }));
+// '[JPA] 02. 제목' → { topic: 'JPA', name: '02. 제목' }
+const splitTitle = (title) => { const m = title.match(/^\[([^\]]+)\]\s*(.+)$/); return m ? { topic: m[1], name: m[2] } : { topic: '', name: title }; };
+
 class Component extends DCLogic {
   state = (() => {
     const n = new Date();
@@ -322,8 +409,22 @@ class Component extends DCLogic {
     try { theme = localStorage.getItem('theme') || ''; } catch (e) {}
     return { month: n.getMonth(), year: n.getFullYear(), theme, today: 0, total: 0, profileName: 'tjtndud2', guests: [], guestLoading: true, guestError: false, guestInput: '', song: null, food: null };
   })();
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); }
+  componentWillUnmount() { clearInterval(this.mapTimer); if (this.map) this.map.destroy(); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onScroll); }
   asideRef = React.createRef();
+  mapRef = React.createRef();
+  // 글 데이터와 post-map.js가 모두 준비되면 지도를 만든다
+  startMap() {
+    const D = window.BLOG_DATA;
+    if (!D || !D.posts.length || !window.createPostMap || !this.mapRef.current) return false;
+    const posts = [...D.posts].reverse().map(p => {
+      const project = PROJECTS.find(j => p.title.includes(j.name));
+      return { title: p.title, date: p.date, tags: p.tags, project: !!project, topic: project ? project.name : splitTitle(p.title).topic || '기타', href: 'post.html?f=' + encodeURIComponent(p.file) };
+    });
+    this.map = window.createPostMap(this.mapRef.current, posts, {
+      onSelect: (mapSel) => this.setState({ mapSel })
+    });
+    return true;
+  }
   asideTop = 90;
   lastY = 0;
   updateAside = () => {
@@ -344,6 +445,7 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onScroll);
     setTimeout(this.onScroll, 0);
+    this.mapTimer = setInterval(() => { if (this.startMap()) clearInterval(this.mapTimer); }, 100);
     if (!window.BLOG_DATA) { const t = setInterval(() => { if (window.BLOG_DATA) { clearInterval(t); this.forceUpdate(); } }, 50); }
     fetch('https://api.github.com/users/tjtndud2').then(r => r.ok ? r.json() : null).then(d => { if (d && d.name) this.setState({ profileName: d.name }); }).catch(() => {});
     document.documentElement.setAttribute('data-theme', this.state.theme);
@@ -378,6 +480,17 @@ class Component extends DCLogic {
     const POST_DATES = sorted.map(p => p.date);
     const bySec = (sec) => sorted.filter(p => p.section === sec).slice(0, 3).map(p => ({ title: p.title, href: 'post.html?f=' + encodeURIComponent(p.file || '') }));
     const HOME_LISTS = { module: D.modules.map(m => ({ title: m.title, href: 'module.html?m=' + encodeURIComponent(m.title) })), study: bySec('Study Notes'), assign: bySec('Assignments'), project: bySec('Projects') };
+    // 주제별 글 수 (제목 앞 [주제] 기준, 배운 순서대로)
+    const topicCount = new Map();
+    [...sorted].reverse().forEach(p => { const { topic } = splitTitle(p.title); if (topic) topicCount.set(topic, (topicCount.get(topic) || 0) + 1); });
+    // 오늘 다시 볼 글: 홈 목록에 이미 보이는 최신 3편을 뺀 학습 글에서 날짜 기준으로 고름
+    const pool = sorted.filter(p => p.section === 'Study Notes').slice(3);
+    const reviewItems = [];
+    for (let i = 0; i < 3 && pool.length; i++) {
+      const p = pickToday(pool, this.todayKey(), 'review' + i);
+      pool.splice(pool.indexOf(p), 1);
+      reviewItems.push({ ...splitTitle(p.title), date: p.date.replace(/-/g, '.'), href: 'post.html?f=' + encodeURIComponent(p.file) });
+    }
     const startDate = this.props.startDate ?? '2026-08-26';
     const totalDays = this.props.totalDays ?? 175;
     const [y, m, d] = startDate.split('-').map(Number);
@@ -409,7 +522,8 @@ class Component extends DCLogic {
       if (mo < 0) { mo = 11; yr--; } if (mo > 11) { mo = 0; yr++; }
       return { month: mo, year: yr };
     });
-    const { song, food } = this.state;
+    const { song, food, mapSel } = this.state;
+    const mapPost = mapSel && mapSel.post;
     return {
       songTitle: song ? song.title : '…',
       songUrl: song ? song.url : '#',
@@ -431,6 +545,22 @@ class Component extends DCLogic {
       dayCount, percentStr: percent + '%', dashOffset: C - percent / 100 * C,
       monthLabel: year + '년 ' + (month + 1) + '월',
       days, prevMonth: () => shift(-1), nextMonth: () => shift(1),
+      mapRef: this.mapRef,
+      mapSel: !!mapSel, mapNoSel: !mapSel,
+      mapSelTitle: mapSel ? (mapPost ? mapPost.title : mapSel.topic) : '',
+      mapSelMeta: !mapSel ? '' : mapPost ? mapPost.date.replace(/-/g, '.') : '글 ' + mapSel.count + '편' + (mapSel.links.length ? ', 이어진 주제: ' + mapSel.links.join(', ') : ''),
+      mapSelHref: !mapSel ? '#' : mapPost ? mapPost.href : 'blog.html?q=' + encodeURIComponent(PROJECTS.some(p => p.name === mapSel.topic) ? mapSel.topic : '[' + mapSel.topic + ']'),
+      mapSelCta: mapPost ? '글 읽기' : '모아 보기',
+      hasPosts: sorted.length > 0,
+      stats: [
+        { label: '쓴 글', n: sorted.length, unit: '편' },
+        { label: '글 쓴 날', n: new Set(POST_DATES).size, unit: '일' },
+        { label: '다룬 주제', n: topicCount.size, unit: '개' },
+        { label: '팀 프로젝트', n: PROJECTS.length, unit: '개' }
+      ],
+      mainProject: PROJECTS[0], subProjects: PROJECTS.slice(1),
+      reviewItems,
+      topics: [...topicCount].map(([name, count]) => ({ name, count, href: 'blog.html?q=' + encodeURIComponent('[' + name + ']') })),
       moduleItems: HOME_LISTS.module.slice(0, 5),
       studyItems: HOME_LISTS.study.slice(0, 3),
       assignItems: HOME_LISTS.assign.slice(0, 3),
